@@ -74,10 +74,11 @@ is not working yet. And my delete and update are still in progress.
 
 
 ## Week 13
-- Date: 11/17/26
-- Hours: 
+- Date: 11/19/26
+- Hours: 5 
 
-Text: I added the functionality to add the words manually to my DataBase. 
+Text: I added the functionality to add the words manually to my DataBase. Full CRUD working now, 
+I created a jsp to edit the words and I also created the CSS file. 
 
 
 ## Week 14

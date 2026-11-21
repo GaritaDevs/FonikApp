@@ -98,6 +98,7 @@ public class VocabularyServlet extends HttpServlet {
         dispatcher.forward(request, response);
     }
 
+
     @Override
     protected void doPost(HttpServletRequest request,
                           HttpServletResponse response)
@@ -120,18 +121,20 @@ public class VocabularyServlet extends HttpServlet {
 
         String action = request.getParameter("action");
 
-        if ("delete".equals(action)) {
+        try {
 
-            try {
-                int id = Integer.parseInt(request.getParameter("id"));
+            int id = Integer.parseInt(request.getParameter("id"));
 
-                Vocabulary vocabulary = vocabularyDao.getById(id);
+            Vocabulary vocabulary = vocabularyDao.getById(id);
 
-                if (vocabulary == null ||
-                        vocabulary.getUser().getId() != loggedInUser.getId()) {
-                    response.sendError(HttpServletResponse.SC_NOT_FOUND);
-                    return;
-                }
+            // Verify that this vocabulary belongs to the logged-in user
+            if (vocabulary == null ||
+                    vocabulary.getUser().getId() != loggedInUser.getId()) {
+                response.sendError(HttpServletResponse.SC_NOT_FOUND);
+                return;
+            }
+
+            if ("delete".equals(action)) {
 
                 vocabularyDao.delete(vocabulary);
 
@@ -139,13 +142,49 @@ public class VocabularyServlet extends HttpServlet {
 
                 response.sendRedirect(request.getContextPath() + "/vocabulary");
 
-            } catch (NumberFormatException e) {
-                response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+            } else if ("update".equals(action)) {
+
+                String germanWord = request.getParameter("germanWord");
+                String englishMeaning = request.getParameter("englishMeaning");
+                String article = request.getParameter("article");
+                String plural = request.getParameter("plural");
+
+                if (germanWord == null || germanWord.trim().isEmpty()
+                        || englishMeaning == null || englishMeaning.trim().isEmpty()) {
+
+                    request.setAttribute("errorMessage",
+                            "German word and English meaning are required.");
+
+                    request.setAttribute("vocabulary", vocabulary);
+
+                    request.getRequestDispatcher("/editVocabulary.jsp")
+                            .forward(request, response);
+
+                    return;
+                }
+
+                vocabulary.setGermanWord(germanWord.trim());
+                vocabulary.setEnglishMeaning(englishMeaning.trim());
+                vocabulary.setArticle(article);
+                vocabulary.setPlural(plural);
+
+                vocabularyDao.update(vocabulary);
+
+                logger.info("Vocabulary entry {} updated for user {}", id, email);
+
+                response.sendRedirect(request.getContextPath() + "/vocabulary");
+
+            } else {
+
+                response.sendError(HttpServletResponse.SC_BAD_REQUEST,
+                        "Invalid action.");
             }
 
-        } else {
+        } catch (NumberFormatException e) {
+
             response.sendError(HttpServletResponse.SC_BAD_REQUEST,
-                    "Invalid action.");
+                    "Invalid vocabulary ID.");
         }
     }
+
 }

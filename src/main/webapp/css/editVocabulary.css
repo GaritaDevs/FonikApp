@@ -1,0 +1,141 @@
+
+/* Edit Vocabulary Page */
+
+.vocabulary-container {
+    width: 85%;
+    max-width: 900px;
+    margin: 60px auto;
+}
+
+.vocabulary-header {
+    margin-bottom: 35px;
+}
+
+.vocabulary-header h1 {
+    font-size: 32px;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.vocabulary-header p {
+    color: #9ca3af;
+    font-size: 16px;
+}
+
+/* Form Container */
+
+.vocabulary-table-section {
+    background-color: #1f2937;
+    border: 1px solid #374151;
+    border-radius: 12px;
+    padding: 35px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    color: #f9fafb;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 13px 15px;
+    background-color: #111827;
+    border: 1px solid #374151;
+    border-radius: 7px;
+    color: #f9fafb;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #f97316;
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+/* Action Buttons */
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.edit-button,
+.delete-button {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.edit-button {
+    background-color: #f97316;
+    color: #ffffff;
+    border: none;
+}
+
+.edit-button:hover {
+    background-color: #ea580c;
+}
+
+.delete-button {
+    background-color: #374151;
+    color: #f9fafb;
+    border: 1px solid #4b5563;
+}
+
+.delete-button:hover {
+    background-color: #4b5563;
+}
+
+/* Error Message */
+
+.error-message {
+    color: #fca5a5;
+    background-color: #7f1d1d;
+    border: 1px solid #991b1b;
+    padding: 12px 15px;
+    border-radius: 7px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+    .vocabulary-container {
+        width: 90%;
+        margin: 35px auto;
+    }
+
+    .vocabulary-table-section {
+        padding: 25px 20px;
+    }
+
+    .vocabulary-header h1 {
+        font-size: 27px;
+    }
+
+    .action-buttons {
+        flex-wrap: wrap;
+    }
+}
