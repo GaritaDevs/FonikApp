@@ -11,6 +11,7 @@
 
   <link rel="stylesheet" href="${pageContext.request.contextPath}/css/index.css">
   <link rel="stylesheet" href="${pageContext.request.contextPath}/css/addVocabulary.css">
+
 </head>
 
 <body>
@@ -25,14 +26,9 @@
 
   <div class="nav-links">
     <a href="${pageContext.request.contextPath}/login.jsp">Dashboard</a>
-
-    <a href="${pageContext.request.contextPath}/vocabulary">
-      My Vocabulary
-    </a>
-
-    <a href="${pageContext.request.contextPath}/addVocabulary">
-      Add Vocabulary
-    </a>
+    <a href="${pageContext.request.contextPath}/vocabulary">My Vocabulary</a>
+    <a href="${pageContext.request.contextPath}/addVocabulary">Add Vocabulary</a>
+    <a href="${pageContext.request.contextPath}/logout">Logout</a>
   </div>
 
   <div class="user-profile">

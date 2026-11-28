@@ -26,6 +26,7 @@
         <a href="${pageContext.request.contextPath}/login.jsp">Dashboard</a>
         <a href="${pageContext.request.contextPath}/vocabulary">My Vocabulary</a>
         <a href="${pageContext.request.contextPath}/addVocabulary">Add Vocabulary</a>
+        <a href="${pageContext.request.contextPath}/logout">Logout</a>
     </div>
 
     <div class="user-profile">

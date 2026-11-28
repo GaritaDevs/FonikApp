@@ -75,17 +75,18 @@ is not working yet. And my delete and update are still in progress.
 
 ## Week 13
 - Date: 11/19/26
-- Hours: 5 
+- Hours: 0
 
-Text: I added the functionality to add the words manually to my DataBase. Full CRUD working now, 
-I created a jsp to edit the words and I also created the CSS file. 
+Text: I took a break this week because I was working on the team project 
 
 
 ## Week 14
-- Date:
-- Hours
+- Date: 11/27/26
+- Hours: 5
 
-Text: 
+Text: I added the functionality to add the words manually to my DataBase. Full CRUD working now,
+I created a jsp to edit the words and I also created the CSS file. I created the log out servlet and added the option for the 
+user to log out of his or her account. 
 
 
 ## Week 15

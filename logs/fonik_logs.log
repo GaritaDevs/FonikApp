@@ -1919,3 +1919,11 @@ java.sql.SQLException: Access denied for user 'student'@'localhost' (using passw
 [DEBUG] 2026-11-17 18:20:18.747 [main] VocabularyDao - Inserted entity with ID: 7
 [DEBUG] 2026-11-17 18:24:36.914 [main] UserDao - Inserted entity with ID: 2
 [DEBUG] 2026-11-17 18:24:39.091 [main] VocabularyDao - Inserted entity with ID: 7
+[DEBUG] 2026-11-28 14:47:33.089 [main] UserDao - Inserted entity with ID: 2
+[DEBUG] 2026-11-28 14:47:35.141 [main] VocabularyDao - Inserted entity with ID: 7
+[DEBUG] 2026-11-28 14:58:29.843 [main] UserDao - Inserted entity with ID: 2
+[DEBUG] 2026-11-28 14:58:31.722 [main] VocabularyDao - Inserted entity with ID: 7
+[DEBUG] 2026-11-28 15:04:41.182 [main] UserDao - Inserted entity with ID: 2
+[DEBUG] 2026-11-28 15:04:43.204 [main] VocabularyDao - Inserted entity with ID: 7
+[DEBUG] 2026-11-28 15:06:54.911 [main] UserDao - Inserted entity with ID: 2
+[DEBUG] 2026-11-28 15:06:57.891 [main] VocabularyDao - Inserted entity with ID: 7
