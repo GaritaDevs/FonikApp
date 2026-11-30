@@ -248,14 +248,16 @@ As a user, I want to retrieve German noun articles and plural forms .
 
 # Week 12 — Dictionary API Integration, Application Improvements and styling
 
-## User Story US — Add German Words and English Meanings (German cases and )
+## User Story US — Add German Cases (German cases)
 
-As a user, I want to add German words with their English meanings so that I can build my own vocabulary list.
+As a user, I want to add German words with their German cases.
 
 ### Tasks
 
-- [ ] Review the existing vocabulary and add functions to delete or update information.
-- [ ] Make sure the user enters the right data in the forms.
+
+- [ ] Create another table to store the german cases
+- [ ] Integrate the German cases to the vocabulary.jsp or create another jsp to display them. 
+- [ ] Review the existing vocabulary and add functions to delete or update german cases.
 - [ ] Add some CSS and Boostrap to my app
 
 
