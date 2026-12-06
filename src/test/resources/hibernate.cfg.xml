@@ -19,6 +19,7 @@
 
         <mapping class="fonik.app.entity.User"/>
         <mapping class="fonik.app.entity.Vocabulary"/>
+        <mapping class="fonik.app.entity.Flashcard"/>
 
     </session-factory>
 

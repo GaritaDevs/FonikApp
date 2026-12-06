@@ -82,3 +82,24 @@ UNLOCK TABLES;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
 -- Dump completed on 2026-10-06 17:09:00
+DROP TABLE IF EXISTS `flashcards`;
+CREATE TABLE flashcards (
+                            id INT AUTO_INCREMENT PRIMARY KEY,
+                            user_id INT NOT NULL,
+                            front VARCHAR(255) NOT NULL,
+                            back VARCHAR(255) NOT NULL,
+                            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+                            CONSTRAINT fk_flashcard_user
+                                FOREIGN KEY (user_id)
+                                    REFERENCES users(id)
+                                    ON DELETE CASCADE
+);
+
+INSERT INTO flashcards (user_id, front, back)
+VALUES
+    (1, 'Hund', 'Dog'),
+    (1, 'Katze', 'Cat'),
+    (1, 'Haus', 'House'),
+    (1, 'Apfel', 'Apple'),
+    (1, 'Wasser', 'Water');
