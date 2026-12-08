@@ -6,10 +6,12 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class WiktapiServiceTest {
 
+    WiktapiService service = new WiktapiService();
+
     @Test
     public void testGetWord() throws Exception {
 
-        WiktapiService service = new WiktapiService();
+
 
         Words words = service.getWord("Hund");
 
@@ -21,8 +23,6 @@ public class WiktapiServiceTest {
 
     @Test
     public void testGetVocabulary() throws Exception {
-
-        WiktapiService service = new WiktapiService();
 
         Vocabulary vocabulary = service.getVocabulary("Hund");
 
