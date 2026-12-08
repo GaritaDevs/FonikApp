@@ -8,8 +8,18 @@ import fonik.app.entity.Vocabulary;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+/**
+ * The type Wiktapi service.
+ */
 public class WiktapiService {
 
+    /**
+     * Gets word.
+     *
+     * @param germanWord the german word
+     * @return the word
+     * @throws Exception the exception
+     */
     public Words getWord(String germanWord) throws Exception {
 
         Client client = ClientBuilder.newClient();
@@ -31,6 +41,13 @@ public class WiktapiService {
         }
     }
 
+    /**
+     * Gets vocabulary.
+     *
+     * @param germanWord the german word
+     * @return the vocabulary
+     * @throws Exception the exception
+     */
     public Vocabulary getVocabulary(String germanWord) throws Exception {
 
         Words words = getWord(germanWord);
