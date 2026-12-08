@@ -39,7 +39,8 @@ build/
 ### VS Code ###
 .vscode/
 
-### Mac OS ###
+### Mac OS
+###
 .DS_Store
 
 ### Remember to git ignore sentisitve file and log files ###
@@ -48,4 +49,6 @@ build/
 src/main/resources/cognito.properties
 cognito.properties
 
+
+src/main/resources/database.properties
 src/main/resources/hibernate.cfg.xml

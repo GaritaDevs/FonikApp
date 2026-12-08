@@ -1951,3 +1951,12 @@ java.sql.SQLException: Access denied for user 'student'@'localhost' (using passw
 [DEBUG] 2026-12-05 21:02:08.203 [main] FlashcardDao - Inserted entity with ID: 7
 [DEBUG] 2026-12-05 21:02:10.453 [main] UserDao - Inserted entity with ID: 2
 [DEBUG] 2026-12-05 21:02:16.743 [main] VocabularyDao - Inserted entity with ID: 7
+[INFO ] 2026-12-05 21:05:29.849 [http-nio-8080-exec-6] VocabularyServlet - Vocabulary servlet was called
+[DEBUG] 2026-12-05 21:08:01.850 [main] FlashcardDao - Inserted entity with ID: 6
+[DEBUG] 2026-12-05 21:08:01.869 [main] FlashcardDao - Inserted entity with ID: 7
+[DEBUG] 2026-12-05 21:08:04.345 [main] UserDao - Inserted entity with ID: 2
+[DEBUG] 2026-12-05 21:08:12.060 [main] VocabularyDao - Inserted entity with ID: 7
+[DEBUG] 2026-12-05 21:12:01.432 [main] FlashcardDao - Inserted entity with ID: 6
+[DEBUG] 2026-12-05 21:12:01.444 [main] FlashcardDao - Inserted entity with ID: 7
+[DEBUG] 2026-12-05 21:12:02.886 [main] UserDao - Inserted entity with ID: 2
+[DEBUG] 2026-12-05 21:12:07.678 [main] VocabularyDao - Inserted entity with ID: 7

@@ -21,6 +21,7 @@
   <div class="nav-links">
     <a href="${pageContext.request.contextPath}/vocabulary">My Vocabulary</a>
     <a href="${pageContext.request.contextPath}/addVocabulary">Add Vocabulary</a>
+    <a href="${pageContext.request.contextPath}/flashcards">FlashCards</a>
     <a href="${pageContext.request.contextPath}/logout">Logout</a>
   </div>
 

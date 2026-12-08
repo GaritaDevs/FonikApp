@@ -90,10 +90,11 @@ user to log out of his or her account.
 
 
 ## Week 15
-- Date:
-- Hours
+- Date: 12/05/26
+- Hours: 7
 
-Text: 
+Text: I created my flashcard table, I added some values, I created my flashcard entity and I used mapping to map it to my hibernate.cfg.xml. I finally created my FlashcardDao and my test.
+I created the servlet, jsp and CSS. Functionalities not working yet
 
 
 ## Week 16
