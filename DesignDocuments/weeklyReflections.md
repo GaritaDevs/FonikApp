@@ -98,7 +98,9 @@ I created the servlet, jsp and CSS. Functionalities not working yet
 
 
 ## Week 16
-- Date:
-- Hours
+- Date: 12/10/26
+- Hours: 7
 
-Text: 
+Text: I added the database.properties to my gitignore, I added a nav template to my other JSPs
+I removed soe of the redundant code, I added Java docs to all my files. I added functionalities for my flashcards and now the form to enter the words is working
+I made my project presentation 

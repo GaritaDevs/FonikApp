@@ -11,11 +11,17 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * The type Flashcard dao test.
+ */
 class FlashcardDaoTest {
 
     private FlashcardDao flashcardDao;
     private UserDao userDao;
 
+    /**
+     * Sets up.
+     */
     @BeforeEach
     void setUp() {
         Database.getInstance().runSQL("cleanDB.sql");
@@ -24,6 +30,9 @@ class FlashcardDaoTest {
         userDao = new UserDao();
     }
 
+    /**
+     * Gets by user id returns flashcards for correct user.
+     */
     @Test
     void getByUserIdReturnsFlashcardsForCorrectUser() {
 
@@ -59,6 +68,9 @@ class FlashcardDaoTest {
                 .anyMatch(card -> card.getFront().equals("Katze")));
     }
 
+    /**
+     * Gets by user id returns empty list when user has no flashcards.
+     */
     @Test
     void getByUserIdReturnsEmptyListWhenUserHasNoFlashcards() {
 

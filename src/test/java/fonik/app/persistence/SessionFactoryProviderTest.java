@@ -6,8 +6,14 @@ import org.junit.Test;
 import static org.junit.Assert.assertNotNull;
 
 
+/**
+ * The type Session factory provider test.
+ */
 public class SessionFactoryProviderTest {
 
+    /**
+     * Test session factory.
+     */
     @Test
     public void testSessionFactory() {
 

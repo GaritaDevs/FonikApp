@@ -4,10 +4,21 @@ import org.junit.jupiter.api.Test;
 import fonik.app.entity.Vocabulary;
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * The type Wiktapi service test.
+ */
 public class WiktapiServiceTest {
 
+    /**
+     * The Service.
+     */
     WiktapiService service = new WiktapiService();
 
+    /**
+     * Test get word.
+     *
+     * @throws Exception the exception
+     */
     @Test
     public void testGetWord() throws Exception {
 
@@ -21,6 +32,11 @@ public class WiktapiServiceTest {
         assertFalse(words.getEntries().isEmpty());
     }
 
+    /**
+     * Test get vocabulary.
+     *
+     * @throws Exception the exception
+     */
     @Test
     public void testGetVocabulary() throws Exception {
 
