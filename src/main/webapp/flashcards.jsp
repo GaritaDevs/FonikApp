@@ -12,17 +12,8 @@
 </head>
 <body>
 
-<nav class="navbar">
-    <div class="logo">Fonik App</div>
+<jsp:include page="/includes/navbar.jsp" />
 
-    <div class="nav-links">
-        <a href="login.jsp">Dashboard</a>
-        <a href="vocabulary">My Vocabulary</a>
-        <a href="addVocabulary">Add Vocabulary</a>
-        <a href="flashcards" class="active">Flashcards</a>
-        <a href="logout">Logout</a>
-    </div>
-</nav>
 
 <main class="container">
 
