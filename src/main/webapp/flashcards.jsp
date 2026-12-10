@@ -8,6 +8,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Flashcards - Fonik App</title>
+    <link rel="stylesheet" href="css/index.css">
     <link rel="stylesheet" href="css/flashcards.css">
 </head>
 <body>
@@ -28,32 +29,28 @@
 
     <div class="flashcard-grid">
 
-        <c:choose>
-            <c:when test="${not empty flashcards}">
+        <c:forEach var="card" items="${flashcards}">
+            <label class="flashcard">
 
-                <c:forEach var="card" items="${flashcards}">
-                    <div class="flashcard">
-                        <div class="flashcard-front">
-                            <h2>${card.front}</h2>
-                            <span>German</span>
-                        </div>
+                <input type="checkbox" class="flip-checkbox">
 
-                        <div class="flashcard-back">
-                            <h3>${card.back}</h3>
-                            <span>English</span>
-                        </div>
+                <div class="flashcard-inner">
+
+                    <div class="flashcard-front">
+                        <h2>${card.front}</h2>
+                        <span>German</span>
+                        <p>Click to reveal translation</p>
                     </div>
-                </c:forEach>
 
-            </c:when>
+                    <div class="flashcard-back">
+                        <h2>${card.back}</h2>
+                        <span>English</span>
+                        <p>Click to return</p>
+                    </div>
 
-            <c:otherwise>
-                <div class="empty-state">
-                    <h2>No flashcards yet</h2>
-                    <p>Create your first flashcard to start practicing.</p>
                 </div>
-            </c:otherwise>
-        </c:choose>
+            </label>
+        </c:forEach>
 
     </div>
 

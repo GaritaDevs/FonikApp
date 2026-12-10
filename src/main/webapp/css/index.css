@@ -137,6 +137,15 @@ body {
     line-height: 1.7;
 }
 
+
+/* Shared page container */
+.container {
+    width: 85%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+
 /* Responsive Design */
 @media (max-width: 768px) {
     .navbar {

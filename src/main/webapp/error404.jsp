@@ -7,7 +7,7 @@
 <div class="container text-center" style="margin-top: 50px;">
     <h1 class="text-danger">Oops! Something went wrong.</h1>
     <p class="lead">We encountered an unexpected error while processing your request.</p>
-    <a href="index.jsp" class="btn btn-primary">Return to Home</a>
+    <a href="login.jsp" class="btn btn-primary">Return to Home</a>
 </div>
 </body>
 </html>
