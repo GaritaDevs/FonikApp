@@ -1,0 +1,83 @@
+
+package fonik.app.controller;
+
+import fonik.app.entity.Flashcard;
+import fonik.app.entity.User;
+import fonik.app.persistence.FlashcardDao;
+import fonik.app.persistence.UserDao;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+import java.io.IOException;
+
+@WebServlet("/addFlashcard")
+public class AddFlashcardServlet extends HttpServlet {
+
+    private final FlashcardDao flashcardDao = new FlashcardDao();
+    private final UserDao userDao = new UserDao();
+
+    @Override
+    protected void doGet(HttpServletRequest request,
+                         HttpServletResponse response)
+            throws ServletException, IOException {
+
+        HttpSession session = request.getSession(false);
+
+        if (session == null || session.getAttribute("userName") == null) {
+            response.sendRedirect("index.jsp");
+            return;
+        }
+
+        request.getRequestDispatcher("/addFlashcard.jsp")
+                .forward(request, response);
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request,
+                          HttpServletResponse response)
+            throws ServletException, IOException {
+
+        HttpSession session = request.getSession(false);
+
+        if (session == null || session.getAttribute("userName") == null) {
+            response.sendRedirect("index.jsp");
+            return;
+        }
+
+        String email = (String) session.getAttribute("userName");
+        User user = userDao.getByEmail(email);
+
+        if (user == null) {
+            response.sendRedirect("index.jsp");
+            return;
+        }
+
+        String front = request.getParameter("front");
+        String back = request.getParameter("back");
+
+        if (front == null || front.trim().isEmpty()
+                || back == null || back.trim().isEmpty()) {
+
+            request.setAttribute("errorMessage",
+                    "Both fields are required.");
+
+            request.getRequestDispatcher("/addFlashcard.jsp")
+                    .forward(request, response);
+            return;
+        }
+
+        Flashcard flashcard = new Flashcard();
+        flashcard.setFront(front.trim());
+        flashcard.setBack(back.trim());
+        flashcard.setUser(user);
+
+        flashcardDao.insert(flashcard);
+
+        response.sendRedirect(
+                request.getContextPath() + "/flashcards");
+    }
+}
