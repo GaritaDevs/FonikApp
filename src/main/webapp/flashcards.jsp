@@ -30,26 +30,38 @@
     <div class="flashcard-grid">
 
         <c:forEach var="card" items="${flashcards}">
-            <label class="flashcard">
+            <div class="flashcard-wrapper">
 
-                <input type="checkbox" class="flip-checkbox">
+                <label class="flashcard">
+                    <input type="checkbox" class="flip-checkbox">
 
-                <div class="flashcard-inner">
+                    <div class="flashcard-inner">
 
-                    <div class="flashcard-front">
-                        <h2>${card.front}</h2>
-                        <span>German</span>
-                        <p>Click to reveal translation</p>
+                        <div class="flashcard-front">
+                            <h2>${card.front}</h2>
+                            <span>German</span>
+                            <p>Click to reveal translation</p>
+                        </div>
+
+                        <div class="flashcard-back">
+                            <h2>${card.back}</h2>
+                            <span>English</span>
+                            <p>Click to return</p>
+                        </div>
+
                     </div>
+                </label>
 
-                    <div class="flashcard-back">
-                        <h2>${card.back}</h2>
-                        <span>English</span>
-                        <p>Click to return</p>
-                    </div>
+                <form action="deleteFlashcard" method="post"
+                      class="delete-form"
+                      onsubmit="return confirm('Are you sure you want to delete this flashcard?');">
 
-                </div>
-            </label>
+                    <input type="hidden" name="id" value="${card.id}">
+                    <button type="submit" class="delete-button">×</button>
+
+                </form>
+
+            </div>
         </c:forEach>
 
     </div>

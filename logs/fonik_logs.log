@@ -2044,3 +2044,7 @@ java.sql.SQLException: Access denied for user 'student'@'localhost' (using passw
 [DEBUG] 2026-12-10 18:16:20.130 [main] FlashcardDao - Inserted entity with ID: 7
 [DEBUG] 2026-12-10 18:16:20.993 [main] UserDao - Inserted entity with ID: 2
 [DEBUG] 2026-12-10 18:16:23.484 [main] VocabularyDao - Inserted entity with ID: 7
+[DEBUG] 2026-12-12 17:23:50.320 [main] FlashcardDao - Inserted entity with ID: 6
+[DEBUG] 2026-12-12 17:23:50.340 [main] FlashcardDao - Inserted entity with ID: 7
+[DEBUG] 2026-12-12 17:23:52.495 [main] UserDao - Inserted entity with ID: 2
+[DEBUG] 2026-12-12 17:23:59.355 [main] VocabularyDao - Inserted entity with ID: 7
