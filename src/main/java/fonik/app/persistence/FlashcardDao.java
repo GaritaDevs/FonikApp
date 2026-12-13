@@ -9,12 +9,24 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
 import java.util.List;
 
+/**
+ * The type Flashcard dao.
+ */
 public class FlashcardDao extends GenericDao<Flashcard> {
 
+    /**
+     * Instantiates a new Flashcard dao.
+     */
     public FlashcardDao() {
         super(Flashcard.class);
     }
 
+    /**
+     * Gets by user id.
+     *
+     * @param userId the user id
+     * @return the by user id
+     */
     public List<Flashcard> getByUserId(int userId) {
 
         try (Session session = sessionFactory.openSession()) {
@@ -35,6 +47,12 @@ public class FlashcardDao extends GenericDao<Flashcard> {
         }
     }
 
+    /**
+     * Delete by id and user id.
+     *
+     * @param flashcardId the flashcard id
+     * @param userId      the user id
+     */
     public void deleteByIdAndUserId(int flashcardId, int userId) {
         try (Session session = sessionFactory.openSession()) {
             org.hibernate.Transaction transaction = session.beginTransaction();
