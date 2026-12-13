@@ -58,7 +58,6 @@
              id="searchWord"
              name="germanWord"
              placeholder="Example: Hund"
-             pattern="[A-Za-zÄÖÜäöüß]+"
              required>
 
       <button type="submit" class="add-button">

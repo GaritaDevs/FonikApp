@@ -12,7 +12,7 @@ The goal is to make the learning process of the German language more organized, 
 - Database : MySQL 8.x
 - ORM Framework : Hibernate Version 5.6.15.Final
 - Dependency Management : Maven
-- Web Services consumed using Java : TBD
+- Web Services consumed using Java : https://wiktapi.dev/
 - CSS : CSS
 - Data Validation : HTML validation
 - Logging : Log4J2

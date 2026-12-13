@@ -34,6 +34,8 @@ import java.security.spec.InvalidKeySpecException;
 import java.security.spec.RSAPublicKeySpec;
 import java.util.*;
 import java.util.stream.Collectors;
+import fonik.app.entity.User;
+import fonik.app.persistence.UserDao;
 
 
 @WebServlet(
@@ -71,31 +73,63 @@ public class Auth extends HttpServlet implements PropertiesLoader {
      * @throws ServletException
      * @throws IOException
      */
+
     @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+
         String authCode = req.getParameter("code");
-        String userName = null;
 
-        if (authCode == null) {
-            //login page later
-        } else {
-            HttpRequest authRequest = buildAuthRequest(authCode);
-            try {
-                TokenResponse tokenResponse = getToken(authRequest);
-                userName = validate(tokenResponse);
-                req.getSession().setAttribute("userName", userName);
-            } catch (IOException e) {
-                logger.error("Error getting or validating the token: " + e.getMessage(), e);
-
-            } catch (InterruptedException e) {
-                logger.error("Error getting token from Cognito oauth url " + e.getMessage(), e);
-
-            }
+        if (authCode == null || authCode.isEmpty()) {
+            resp.sendRedirect(req.getContextPath() + "/login.jsp");
+            return;
         }
-        RequestDispatcher dispatcher = req.getRequestDispatcher("login.jsp");
-        dispatcher.forward(req, resp);
 
+        try {
+            // Exchange authorization code for Cognito tokens
+            HttpRequest authRequest = buildAuthRequest(authCode);
+            TokenResponse tokenResponse = getToken(authRequest);
+
+            // Validate token and extract email
+            String email = validate(tokenResponse);
+
+            if (email == null || email.isEmpty()) {
+                logger.error("Unable to retrieve email from Cognito token.");
+                resp.sendRedirect(req.getContextPath() + "/login.jsp");
+                return;
+            }
+
+            // Check whether the user already exists in MySQL
+            UserDao userDao = new UserDao();
+            User user = userDao.getByEmail(email);
+
+            // Create a local user if one does not exist
+            if (user == null) {
+                user = new User(email);
+                int userId = userDao.addUser(user);
+
+                logger.info("New user created in database. ID: {}", userId);
+            } else {
+                logger.info("Existing user authenticated: {}", email);
+            }
+
+            // Create session
+            req.getSession().setAttribute("userName", email);
+
+            // Redirect to vocabulary page
+            resp.sendRedirect(req.getContextPath() + "/vocabulary");
+
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            logger.error("Authentication request interrupted.", e);
+            resp.sendRedirect(req.getContextPath() + "/login.jsp");
+
+        } catch (Exception e) {
+            logger.error("Authentication or database operation failed.", e);
+            resp.sendRedirect(req.getContextPath() + "/login.jsp");
+        }
     }
+
 
     /**
      * Sends the request for a token to Cognito and maps the response
