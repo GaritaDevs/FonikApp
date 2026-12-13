@@ -18,16 +18,12 @@ The MVP includes the core features necessary for users to save German vocabulary
 - **US-06:** As a user, I want to edit and delete saved vocabulary so that I can keep my word list accurate and organized.
 - **US-07:** As a user, I want to view my saved vocabulary so that I can review the words I have learned.
 
-### 3. Grammar and Cases
-- **US-08:** As a user, I want to view the four German grammatical cases (nominative, accusative, dative, and genitive) so that I can understand how they are used.
-- **US-09:** As a user, I want to save case-specific articles and word forms so that I can practice how German words change depending on the case.
-
-### 4. Flashcards
+### 3. Flashcards
 - **US-10:** As a user, I want to practice my saved vocabulary using flashcards so that I can improve my memory and recall.
 - **US-11:** As a user, I want to reveal the English meaning or German word on a flashcard so that I can test my knowledge before seeing the answer.
-- **US-12:** As a user, I want to mark whether I answered a flashcard correctly or incorrectly so that I can identify vocabulary that needs more practice.
 
-### 5. External API Integration
+
+### 4. External API Integration
 - **US-15:** As a user, I want to search for German words using a dictionary API so that I can find word meanings and grammatical information without entering everything manually.
 - **US-16:** As a user, I want to retrieve German noun articles and plural forms from an external service when available so that I can save vocabulary more efficiently.
 ---
@@ -45,6 +41,13 @@ These features are outside the initial MVP but could be added in future iteratio
 - **US-17:** As a user, I want to filter my vocabulary by grammatical gender or case so that I can focus on specific grammar topics.
 - **US-18:** As a user, I want to practice vocabulary by difficulty level so that I can gradually improve my German skills.
 
+
+### 8. Grammar and Cases
+- **US-08:** As a user, I want to view the four German grammatical cases (nominative, accusative, dative, and genitive) so that I can understand how they are used.
+- **US-09:** As a user, I want to save case-specific articles and word forms so that I can practice how German words change depending on the case.
+
+### 9. Flash cards
+- **US-12:** As a user, I want to mark whether I answered a flashcard correctly or incorrectly so that I can identify vocabulary that needs more practice.
 ---
 
 ## MVP Summary

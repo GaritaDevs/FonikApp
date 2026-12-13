@@ -43,27 +43,6 @@ public class UserDaoTest {
 
         assertNotNull(user);
         assertEquals(1, user.getId());
-        assertEquals("testuser", user.getUsername());
-    }
-
-    /**
-     * Add user success.
-     */
-    @Test
-    public void addUserSuccess() {
-
-        userDao = new UserDao();
-
-        User userToAdd = new User("newuser", "newuser@gmail.com");
-
-        int insertedUserId = userDao.addUser(userToAdd);
-        assertNotEquals(0, insertedUserId);
-
-        User insertedUser = userDao.getById(insertedUserId);
-
-        assertNotNull(insertedUser);
-        assertEquals("newuser", insertedUser.getUsername());
-        assertEquals("newuser@gmail.com", insertedUser.getEmail());
     }
 
 

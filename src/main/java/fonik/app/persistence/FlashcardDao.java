@@ -34,4 +34,27 @@ public class FlashcardDao extends GenericDao<Flashcard> {
             return session.createQuery(query).getResultList();
         }
     }
+
+    public void deleteByIdAndUserId(int flashcardId, int userId) {
+        try (Session session = sessionFactory.openSession()) {
+            org.hibernate.Transaction transaction = session.beginTransaction();
+
+            try {
+                session.createQuery(
+                                "DELETE FROM Flashcard f " +
+                                        "WHERE f.id = :flashcardId " +
+                                        "AND f.user.id = :userId"
+                        )
+                        .setParameter("flashcardId", flashcardId)
+                        .setParameter("userId", userId)
+                        .executeUpdate();
+
+                transaction.commit();
+
+            } catch (RuntimeException e) {
+                transaction.rollback();
+                throw e;
+            }
+        }
+    }
 }

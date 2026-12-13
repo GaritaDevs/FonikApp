@@ -58,6 +58,7 @@
              id="searchWord"
              name="germanWord"
              placeholder="Example: Hund"
+             pattern="[A-Za-zÄÖÜäöüß]+"
              required>
 
       <button type="submit" class="add-button">
@@ -95,6 +96,7 @@
           <input type="text"
                  id="apiWord"
                  name="germanWord"
+                 pattern="[A-Za-zÄÖÜäöüß]+"
                  value="${suggestedVocabulary.germanWord}"
                  required>
 
@@ -103,6 +105,7 @@
           <input type="text"
                  id="apiMeaning"
                  name="englishMeaning"
+                 pattern="[A-Za-zÄÖÜäöüß]+"
                  value="${suggestedVocabulary.englishMeaning}"
                  required>
 
@@ -119,6 +122,7 @@
           <input type="text"
                  id="apiPlural"
                  name="plural"
+                 pattern="[A-Za-zÄÖÜäöüß]+"
                  value="${suggestedVocabulary.plural}">
 
           <button type="submit" class="add-button">

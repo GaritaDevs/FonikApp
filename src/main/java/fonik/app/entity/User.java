@@ -1,3 +1,4 @@
+
 package fonik.app.entity;
 
 import javax.persistence.*;
@@ -14,10 +15,6 @@ public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-
-    @Column(nullable = false, unique = true)
-    private String username;
-
 
     @Column(nullable = false, unique = true)
     private String email;
@@ -38,11 +35,9 @@ public class User {
     /**
      * Instantiates a new User.
      *
-     * @param username the username
      * @param email the email
      */
-    public User(String username, String email) {
-        this.username = username;
+    public User(String email) {
         this.email = email;
     }
 
@@ -67,45 +62,27 @@ public class User {
     }
 
     /**
-     * Gets vocabulary entries.
+     * Gets vocabulary.
      *
-     * @return vocabulary entries
+     * @return the vocabulary
      */
     public List<Vocabulary> getVocabulary() {
         return vocabulary;
     }
 
     /**
-     * Sets vocabulary entries.
+     * Sets vocabulary.
      *
-     * @param vocabulary vocabulary entries
+     * @param vocabulary the vocabulary
      */
     public void setVocabulary(List<Vocabulary> vocabulary) {
         this.vocabulary = vocabulary;
     }
 
     /**
-     * Gets username.
-     *
-     * @return username
-     */
-    public String getUsername() {
-        return username;
-    }
-
-    /**
-     * Sets username.
-     *
-     * @param username username
-     */
-    public void setUsername(String username) {
-        this.username = username;
-    }
-
-    /**
      * Gets email.
      *
-     * @return email
+     * @return the email
      */
     public String getEmail() {
         return email;
@@ -114,7 +91,7 @@ public class User {
     /**
      * Sets email.
      *
-     * @param email email
+     * @param email the email
      */
     public void setEmail(String email) {
         this.email = email;
@@ -123,7 +100,7 @@ public class User {
     /**
      * Gets id.
      *
-     * @return id
+     * @return the id
      */
     public int getId() {
         return id;
@@ -132,10 +109,9 @@ public class User {
     /**
      * Sets id.
      *
-     * @param id id
+     * @param id the id
      */
     public void setId(int id) {
         this.id = id;
     }
-
 }

@@ -52,13 +52,14 @@
                     </div>
                 </label>
 
-                <form action="deleteFlashcard" method="post"
+                <form action="addFlashcard" method="post"
                       class="delete-form"
                       onsubmit="return confirm('Are you sure you want to delete this flashcard?');">
 
+                    <input type="hidden" name="action" value="delete">
                     <input type="hidden" name="id" value="${card.id}">
-                    <button type="submit" class="delete-button">×</button>
 
+                    <button type="submit" class="delete-button">×</button>
                 </form>
 
             </div>

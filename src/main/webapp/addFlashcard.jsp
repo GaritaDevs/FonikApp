@@ -22,6 +22,7 @@
         <p>Add a German word and its English translation.</p>
 
         <form action="addFlashcard" method="post">
+        <input type="hidden" name="action" value="add">
 
             <div class="form-group">
                 <label for="front">German Word</label>
@@ -30,6 +31,7 @@
                        name="front"
                        placeholder="Example: Hund"
                        maxlength="255"
+                       pattern="[A-Za-zÄÖÜäöüß]+"
                        required>
             </div>
 
@@ -40,6 +42,7 @@
                        name="back"
                        placeholder="Example: Dog"
                        maxlength="255"
+                       pattern="[A-Za-zÄÖÜäöüß]+"
                        required>
             </div>
 

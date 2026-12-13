@@ -56,28 +56,57 @@ public class AddFlashcardServlet extends HttpServlet {
             return;
         }
 
-        String front = request.getParameter("front");
-        String back = request.getParameter("back");
+        String action = request.getParameter("action");
 
-        if (front == null || front.trim().isEmpty()
-                || back == null || back.trim().isEmpty()) {
+        if ("delete".equals(action)) {
 
-            request.setAttribute("errorMessage",
-                    "Both fields are required.");
+            try {
+                int flashcardId = Integer.parseInt(
+                        request.getParameter("id"));
 
-            request.getRequestDispatcher("/addFlashcard.jsp")
-                    .forward(request, response);
+                flashcardDao.deleteByIdAndUserId(
+                        flashcardId, user.getId());
+
+            } catch (NumberFormatException e) {
+                response.sendError(HttpServletResponse.SC_BAD_REQUEST,
+                        "Invalid flashcard ID.");
+                return;
+            }
+
+            response.sendRedirect(
+                    request.getContextPath() + "/flashcards");
             return;
         }
 
-        Flashcard flashcard = new Flashcard();
-        flashcard.setFront(front.trim());
-        flashcard.setBack(back.trim());
-        flashcard.setUser(user);
+        if ("add".equals(action)) {
 
-        flashcardDao.insert(flashcard);
+            String front = request.getParameter("front");
+            String back = request.getParameter("back");
 
-        response.sendRedirect(
-                request.getContextPath() + "/flashcards");
+            if (front == null || front.trim().isEmpty()
+                    || back == null || back.trim().isEmpty()) {
+
+                request.setAttribute("errorMessage",
+                        "Both fields are required.");
+
+                request.getRequestDispatcher("/addFlashcard.jsp")
+                        .forward(request, response);
+                return;
+            }
+
+            Flashcard flashcard = new Flashcard();
+            flashcard.setFront(front.trim());
+            flashcard.setBack(back.trim());
+            flashcard.setUser(user);
+
+            flashcardDao.insert(flashcard);
+
+            response.sendRedirect(
+                    request.getContextPath() + "/flashcards");
+            return;
+        }
+
+        response.sendError(HttpServletResponse.SC_BAD_REQUEST,
+                "Invalid action.");
     }
 }

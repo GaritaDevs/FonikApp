@@ -201,11 +201,11 @@ As a user, I want to view my saved vocabulary so that I can review the words I h
 
 ### Tasks
 
-- [ ] Connect tables with foreign keys and make sure they are working
-- [ ] Test the existing vocabulary page route.
-- [ ] Record response status codes and unexpected results.
-- [ ] Test an invalid route and check the error response.
-- [ ] Save screenshots or test notes as evidence.
+- [X] Connect tables with foreign keys and make sure they are working
+- [X] Test the existing vocabulary page route.
+- [X] Record response status codes and unexpected results.
+- [X] Test an invalid route and check the error response.
+- [X] Save screenshots or test notes as evidence.
 
 ---
 
@@ -217,13 +217,13 @@ As a user, I want to search for German words using a dictionary API so that I ca
 
 ### Tasks
 
-- [ ] Connect DAO to my vocabulary servlet
-- [ ] Display the object and be able to add it to my database
-- [ ] Create DAOs and unit test for API
-- [ ] Verify that vocabulary entries are retrieved from the API.
-- [ ] Check the display of German words, English meanings, articles, and plural forms.
-- [ ] Verify that users cannot view another user's vocabulary.
-- [ ] Record any database or display errors.
+- [X] Connect DAO to my vocabulary servlet
+- [X] Display the object and be able to add it to my database
+- [X] Create DAOs and unit test for API
+- [X] Verify that vocabulary entries are retrieved from the API.
+- [X] Check the display of German words, English meanings, articles, and plural forms.
+- [X] Verify that users cannot view another user's vocabulary.
+
 
 
 ## User Story US — Retrieve Articles and Plural Forms
@@ -233,72 +233,62 @@ As a user, I want to retrieve German noun articles and plural forms .
 ### Tasks
 
 
-- [ ] Testing the information that was retrieved from the API 
-- [ ] Add some CSS and Boostrap for my home jsp
-- [ ] Add some CSS and Boostrap for my vocabulary jsp
-- [ ] Determine how to handle missing grammatical information.
-- [ ] Create Servlet for my addUser 
-- [ ] Create buttons to insert information I get from the API into tables 
-- [ ] Allow users to enter information manually or from the API.
-- [ ] Add button to send that information to the Database
-- [ ] Test saving a word returned by the API.
+- [X] Testing the information that was retrieved from the API 
+- [X] Add some CSS and Boostrap for my home jsp
+- [X] Add some CSS and Boostrap for my vocabulary jsp
+- [X] Determine how to handle missing grammatical information.
+- [X] Create Servlet for my addUser 
+- [X] Create buttons to insert information I get from the API into tables 
+- [X] Allow users to enter information manually or from the API.
+- [X] Add button to send that information to the Database
+- [X] Test saving a word returned by the API.
 
 
 ---
 
-# Week 12 — Dictionary API Integration, Application Improvements and styling
 
-## User Story US — Add German Cases (German cases)
-
-As a user, I want to add German words with their German cases.
+## Week 12 - Flash Cards and more styling
 
 ### Tasks
 
 
-- [ ] Create another table to store the german cases
-- [ ] Integrate the German cases to the vocabulary.jsp or create another jsp to display them. 
-- [ ] Review the existing vocabulary and add functions to delete or update german cases.
-- [ ] Add some CSS and Boostrap to my app
-
-
-## Week 13 - Flash Cards and more styling
-
-### Tasks
-
-
-- [ ] Create a JSP for my flash Cards
-- [ ] Fix critical registration, login, or logout problems found during testing.
-- [ ] Fix the most important database or vocabulary display errors.
-- [ ] Create table for flash cards
-- [ ] Create servlet 
-- [ ] Create getter and setters for my flash cards
-- [ ] Create any specific method for DAO if needed (I don't know yet)
+- [X] Create a JSP for my flash Cards
+- [X] Fix critical registration, login, or logout problems found during testing.
+- [X] Fix the most important database or vocabulary display errors.
+- [X] Create table for flash cards
+- [X] Create servlet 
+- [X] Create getter and setters for my flash cards
+- [X] Create any specific method for DAO if needed (I don't know yet)
 
 ## Week 14
 
 ### Tasks
 
-- [ ] More styling and fixing last bugs
-- [ ] Complete and add all tasks that couldn't be completed in previous weeks.
-- [ ] Create JSP home, and link to other options on the app
-- [ ] Integrate an option to create a flash card from the API
-- [ ] Create JSP to handle errors
+- [X] More styling and fixing last bugs
+- [X] Complete and add all tasks that couldn't be completed in previous weeks.
+- [X] Create JSP home, and link to other options on the app
+- [X] Integrate an option to create a flash card from the API
+- [X] Create JSP to handle errors
 
 
 ## Week 15
 
 ## Tasks
 
-- [ ] Fix bugs
-- [ ] Fix last details for my UI
-- [ ] Create project presentation 
-- [ ] If I have time Create tables for Grammar cases
-- [ ] If I have timeCreate table for vocabulary cases
-- [ ] If I have time Create table for flash cards
-
+- [X] Fix bugs
+- [X] Fix last details for my UI
+- [X] Fix feedback from peer review
+- [X] Remove redudant code
+- [X] Template for navbar
+- [X] Add Java docs
 
 ## Week 16
 
 ## Tasks
 
-- [ ] Presentation
+- [X] Fix the most important database or vocabulary display errors.
+- [X] Create table for flash cards
+- [x] Create Dao for flashcards
+- [X] Create servlet
+- [X] Create getter and setters for my flash cards
+- [X] Presentation
