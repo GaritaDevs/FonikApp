@@ -1,5 +1,4 @@
-
-package fonik.app;
+package fonik.app.controller;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
