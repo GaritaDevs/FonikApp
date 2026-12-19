@@ -100,4 +100,3 @@ public class UserDaoTest {
                 .anyMatch(v -> v.getUser().getId() == userId));
     }
 }
-

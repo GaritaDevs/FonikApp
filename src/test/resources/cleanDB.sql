@@ -1,101 +1,77 @@
--- MySQL dump 10.13  Distrib 8.4.11, for Win64 (x86_64)
---
--- Host: 127.0.0.1    Database: german_tracker
--- ------------------------------------------------------
--- Server version	8.4.11
 
-/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
-/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
-/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!50503 SET NAMES utf8mb4 */;
-/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
-/*!40103 SET TIME_ZONE='+00:00' */;
-/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
-/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
-/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
-/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+-- Reset tables
+SET FOREIGN_KEY_CHECKS = 0;
 
---
--- Table structure for table `users`
---
+DROP TABLE IF EXISTS flashcards;
+DROP TABLE IF EXISTS vocabulary;
+DROP TABLE IF EXISTS users;
 
-DROP TABLE IF EXISTS `users`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `users` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `username` varchar(50) NOT NULL,
-  `email` varchar(100) NOT NULL,
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `username` (`username`),
-  UNIQUE KEY `email` (`email`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET FOREIGN_KEY_CHECKS = 1;
 
---
--- Dumping data for table `users`
---
 
-LOCK TABLES `users` WRITE;
-/*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` VALUES (1,'testuser','test@example.com');
-/*!40000 ALTER TABLE `users` ENABLE KEYS */;
-UNLOCK TABLES;
+-- USERS TABLE
+CREATE TABLE users (
+                       id INT NOT NULL AUTO_INCREMENT,
+                       email VARCHAR(100) NOT NULL,
+                       PRIMARY KEY (id),
+                       UNIQUE KEY email (email)
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4
+  COLLATE=utf8mb4_0900_ai_ci;
 
---
--- Table structure for table `vocabulary`
---
 
-DROP TABLE IF EXISTS `vocabulary`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `vocabulary` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `german_word` varchar(100) NOT NULL,
-  `english_meaning` varchar(255) NOT NULL,
-  `article` varchar(10) DEFAULT NULL,
-  `plural` varchar(100) DEFAULT NULL,
-  `user_id` int NOT NULL,
-  PRIMARY KEY (`id`),
-  KEY `fk_vocabulary_user` (`user_id`),
-  CONSTRAINT `fk_vocabulary_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+-- VOCABULARY TABLE
+CREATE TABLE vocabulary (
+                            id INT NOT NULL AUTO_INCREMENT,
+                            german_word VARCHAR(100) NOT NULL,
+                            english_meaning VARCHAR(255) NOT NULL,
+                            article VARCHAR(10) DEFAULT NULL,
+                            plural VARCHAR(100) DEFAULT NULL,
+                            user_id INT NOT NULL,
+                            PRIMARY KEY (id),
+                            KEY fk_vocabulary_user (user_id),
+                            CONSTRAINT fk_vocabulary_user
+                                FOREIGN KEY (user_id)
+                                    REFERENCES users(id)
+                                    ON DELETE CASCADE
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4
+  COLLATE=utf8mb4_0900_ai_ci;
 
---
--- Dumping data for table `vocabulary`
---
 
-LOCK TABLES `vocabulary` WRITE;
-/*!40000 ALTER TABLE `vocabulary` DISABLE KEYS */;
-INSERT INTO `vocabulary` VALUES (4,'Haus','house','das','Häuser',1),(5,'Hundd','dog','der','Hunde',1),(6,'Katzez','cat','die','Katzen',1);
-/*!40000 ALTER TABLE `vocabulary` ENABLE KEYS */;
-UNLOCK TABLES;
-/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
-
-/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
-/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
-/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
-/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
-/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
-/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
-/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
-
--- Dump completed on 2026-10-06 17:09:00
-DROP TABLE IF EXISTS `flashcards`;
+-- FLASHCARDS TABLE
 CREATE TABLE flashcards (
-                            id INT AUTO_INCREMENT PRIMARY KEY,
+                            id INT NOT NULL AUTO_INCREMENT,
                             user_id INT NOT NULL,
                             front VARCHAR(255) NOT NULL,
                             back VARCHAR(255) NOT NULL,
                             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-
+                            PRIMARY KEY (id),
+                            KEY fk_flashcard_user (user_id),
                             CONSTRAINT fk_flashcard_user
                                 FOREIGN KEY (user_id)
                                     REFERENCES users(id)
                                     ON DELETE CASCADE
-);
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4
+  COLLATE=utf8mb4_0900_ai_ci;
 
+
+-- TEST USER
+INSERT INTO users (id, email)
+VALUES (1, 'test@example.com');
+
+
+-- TEST VOCABULARY
+INSERT INTO vocabulary
+(id, german_word, english_meaning, article, plural, user_id)
+VALUES
+    (4, 'Haus', 'house', 'das', 'Häuser', 1),
+    (5, 'Hund', 'dog', 'der', 'Hunde', 1),
+    (6, 'Katze', 'cat', 'die', 'Katzen', 1);
+
+
+-- TEST FLASHCARDS
 INSERT INTO flashcards (user_id, front, back)
 VALUES
     (1, 'Hund', 'Dog'),
