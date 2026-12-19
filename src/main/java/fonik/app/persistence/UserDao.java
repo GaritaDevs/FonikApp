@@ -3,16 +3,6 @@ package fonik.app.persistence;
 import fonik.app.entity.User;
 
 import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
-
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Root;
-
-
-import java.util.List;
 
 
 public class UserDao extends GenericDao<User> {

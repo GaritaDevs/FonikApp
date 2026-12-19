@@ -2,8 +2,6 @@ package fonik.app.auth;
 
 
 import java.util.Base64;
-import java.util.Base64.Encoder;
-import java.util.Base64.Decoder;
 import org.json.JSONObject;
 
 import java.io.UnsupportedEncodingException;
