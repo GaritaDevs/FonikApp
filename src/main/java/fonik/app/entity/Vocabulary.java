@@ -38,13 +38,12 @@ public class Vocabulary {
     /**
      * Instantiates a new Vocabulary.
      *
-     * @param germanWord German word
+     * @param germanWord     German word
      * @param englishMeaning English meaning
-     * @param article German article
-     * @param plural plural form
-     * @param user owner of vocabulary entry
+     * @param article        German article
+     * @param plural         plural form
+     * @param user           owner of vocabulary entry
      */
-
     public Vocabulary(String germanWord,
                       String englishMeaning,
                       String article,
@@ -59,51 +58,110 @@ public class Vocabulary {
     }
 
 
-
+    /**
+     * Gets id.
+     *
+     * @return the id
+     */
     public int getId() {
         return id;
     }
 
+    /**
+     * Sets id.
+     *
+     * @param id the id
+     */
     public void setId(int id) {
         this.id = id;
     }
 
+    /**
+     * Gets german word.
+     *
+     * @return the german word
+     */
     public String getGermanWord() {
         return germanWord;
     }
 
+    /**
+     * Sets german word.
+     *
+     * @param germanWord the german word
+     */
     public void setGermanWord(String germanWord) {
         this.germanWord = germanWord;
     }
 
+    /**
+     * Gets english meaning.
+     *
+     * @return the english meaning
+     */
     public String getEnglishMeaning() {
         return englishMeaning;
     }
 
+    /**
+     * Sets english meaning.
+     *
+     * @param englishMeaning the english meaning
+     */
     public void setEnglishMeaning(String englishMeaning) {
         this.englishMeaning = englishMeaning;
     }
 
+    /**
+     * Gets article.
+     *
+     * @return the article
+     */
     public String getArticle() {
         return article;
     }
 
+    /**
+     * Sets article.
+     *
+     * @param article the article
+     */
     public void setArticle(String article) {
         this.article = article;
     }
 
+    /**
+     * Gets plural.
+     *
+     * @return the plural
+     */
     public String getPlural() {
         return plural;
     }
 
+    /**
+     * Sets plural.
+     *
+     * @param plural the plural
+     */
     public void setPlural(String plural) {
         this.plural = plural;
     }
 
+    /**
+     * Gets user.
+     *
+     * @return the user
+     */
     public User getUser() {
         return user;
     }
 
+    /**
+     * Sets user.
+     *
+     * @param user the user
+     */
     public void setUser(User user) {
         this.user = user;
     }

@@ -13,12 +13,20 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.Properties;
 
+/**
+ * The type Logout servlet.
+ */
 @WebServlet("/logout")
 public class LogoutServlet extends HttpServlet {
 
     private String logoutURL;
     private String logoutRedirectURL;
     private String clientId;
+
+    /**
+     *
+     * @throws ServletException
+     */
 
     @Override
     public void init() throws ServletException {
@@ -46,6 +54,19 @@ public class LogoutServlet extends HttpServlet {
             throw new ServletException("Could not load Cognito properties", e);
         }
     }
+
+    /**
+     *
+     * @param request   an {@link HttpServletRequest} object that
+     *                  contains the request the client has made
+     *                  of the servlet
+     *
+     * @param response  an {@link HttpServletResponse} object that
+     *                  contains the response the servlet sends
+     *                  to the client
+     *
+     * @throws IOException
+     */
 
     @Override
     protected void doGet(HttpServletRequest request,

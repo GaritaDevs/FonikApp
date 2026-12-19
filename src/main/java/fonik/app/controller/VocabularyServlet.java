@@ -20,6 +20,9 @@ import javax.servlet.http.HttpSession;
 import java.io.IOException;
 import java.util.List;
 
+/**
+ * The type Vocabulary servlet.
+ */
 @WebServlet("/vocabulary")
 public class VocabularyServlet extends HttpServlet {
 

@@ -20,6 +20,19 @@ public class AddFlashcardServlet extends HttpServlet {
     private final FlashcardDao flashcardDao = new FlashcardDao();
     private final UserDao userDao = new UserDao();
 
+    /**
+     *
+     * @param request   an {@link HttpServletRequest} object that
+     *                  contains the request the client has made
+     *                  of the servlet
+     *
+     * @param response  an {@link HttpServletResponse} object that
+     *                  contains the response the servlet sends
+     *                  to the client
+     *
+     * @throws ServletException
+     * @throws IOException
+     */
     @Override
     protected void doGet(HttpServletRequest request,
                          HttpServletResponse response)
@@ -36,6 +49,19 @@ public class AddFlashcardServlet extends HttpServlet {
                 .forward(request, response);
     }
 
+    /**
+     *
+     * @param request   an {@link HttpServletRequest} object that
+     *                  contains the request the client has made
+     *                  of the servlet
+     *
+     * @param response  an {@link HttpServletResponse} object that
+     *                  contains the response the servlet sends
+     *                  to the client
+     *
+     * @throws ServletException
+     * @throws IOException
+     */
     @Override
     protected void doPost(HttpServletRequest request,
                           HttpServletResponse response)

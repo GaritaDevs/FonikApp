@@ -10,23 +10,47 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
 import java.util.List;
 
+/**
+ * The type Generic dao.
+ *
+ * @param <T> the type parameter
+ */
 public class GenericDao<T> {
 
+    /**
+     * The Session factory.
+     */
     protected SessionFactory sessionFactory;
     private Class<T> type;
     private final Logger logger = LogManager.getLogger(this.getClass());
 
+    /**
+     * Instantiates a new Generic dao.
+     *
+     * @param type the type
+     */
     public GenericDao(Class<T> type) {
         this.type = type;
         sessionFactory = SessionFactoryProvider.getSessionFactory();
     }
 
+    /**
+     * Gets by id.
+     *
+     * @param id the id
+     * @return the by id
+     */
     public T getById(int id) {
         try (Session session = sessionFactory.openSession()) {
             return session.get(type, id);
         }
     }
 
+    /**
+     * Gets all.
+     *
+     * @return the all
+     */
     public List<T> getAll() {
         try (Session session = sessionFactory.openSession()) {
 
@@ -40,6 +64,12 @@ public class GenericDao<T> {
         }
     }
 
+    /**
+     * Insert int.
+     *
+     * @param entity the entity
+     * @return the int
+     */
     public int insert(T entity) {
         Transaction transaction = null;
 
@@ -62,6 +92,11 @@ public class GenericDao<T> {
         }
     }
 
+    /**
+     * Update.
+     *
+     * @param entity the entity
+     */
     public void update(T entity) {
         Transaction transaction = null;
 
@@ -81,6 +116,11 @@ public class GenericDao<T> {
         }
     }
 
+    /**
+     * Delete.
+     *
+     * @param entity the entity
+     */
     public void delete(T entity) {
         Transaction transaction = null;
 
@@ -100,6 +140,13 @@ public class GenericDao<T> {
         }
     }
 
+    /**
+     * Gets by property equal.
+     *
+     * @param propertyName the property name
+     * @param value        the value
+     * @return the by property equal
+     */
     public List<T> getByPropertyEqual(String propertyName, String value) {
         try (Session session = sessionFactory.openSession()) {
 
@@ -116,6 +163,13 @@ public class GenericDao<T> {
         }
     }
 
+    /**
+     * Gets by property like.
+     *
+     * @param propertyName the property name
+     * @param value        the value
+     * @return the by property like
+     */
     public List<T> getByPropertyLike(String propertyName, String value) {
         try (Session session = sessionFactory.openSession()) {
 

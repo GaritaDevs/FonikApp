@@ -27,16 +27,15 @@ public class LogIn extends HttpServlet implements PropertiesLoader {
     public static String LOGIN_URL;
     public static String REDIRECT_URL;
 
+    /**
+     *
+     * @throws ServletException
+     */
     @Override
     public void init() throws ServletException {
         super.init();
         loadProperties();
     }
-
-    /**
-     * Read in the cognito props file and get the client id and required urls
-     * for authenticating a user.
-     */
 
     // 4 to do this work a single time and put the properties in the application scope
     private void loadProperties() {
@@ -53,9 +52,15 @@ public class LogIn extends HttpServlet implements PropertiesLoader {
     }
 
     /**
-     * Route to the aws-hosted cognito login page.
-     * @param req servlet request
-     * @param resp servlet response
+     *
+     * @param req   an {@link HttpServletRequest} object that
+     *                  contains the request the client has made
+     *                  of the servlet
+     *
+     * @param resp  an {@link HttpServletResponse} object that
+     *                  contains the response the servlet sends
+     *                  to the client
+     *
      * @throws ServletException
      * @throws IOException
      */
