@@ -97,7 +97,7 @@ public class VocabularyDaoTest {
     @Test
     public void deleteVocabularyDoesNotDeleteUser() {
         vocabularyDao = new VocabularyDao();
-        UserDao userDao = new UserDao();
+        GenericDao<User> userDao = new GenericDao<>(User.class);
 
 
         Vocabulary vocabulary = vocabularyDao.getById(5);
@@ -128,7 +128,7 @@ public class VocabularyDaoTest {
         VocabularyDao vocabularyDao = new VocabularyDao();
 
         // Get a user that already exists in the database
-        UserDao userDao = new UserDao();
+        GenericDao<User> userDao = new GenericDao<>(User.class);
         List<User> users = userDao.getAll();
 
         assertTrue(users.size() > 0);

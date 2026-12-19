@@ -5272,3 +5272,12 @@ java.sql.SQLSyntaxErrorException: Table 'users' already exists
 [DEBUG] 2026-12-19 07:57:35.329 [main] FlashcardDao - Inserted entity with ID: 6
 [DEBUG] 2026-12-19 07:57:35.356 [main] FlashcardDao - Inserted entity with ID: 7
 [DEBUG] 2026-12-19 07:57:44.979 [main] VocabularyDao - Inserted entity with ID: 7
+[DEBUG] 2026-12-19 08:04:53.960 [main] FlashcardDao - Inserted entity with ID: 6
+[DEBUG] 2026-12-19 08:04:53.984 [main] FlashcardDao - Inserted entity with ID: 7
+[DEBUG] 2026-12-19 08:04:58.639 [main] VocabularyDao - Inserted entity with ID: 7
+[DEBUG] 2026-12-19 09:26:41.179 [main] FlashcardDao - Inserted entity with ID: 6
+[DEBUG] 2026-12-19 09:26:41.194 [main] FlashcardDao - Inserted entity with ID: 7
+[DEBUG] 2026-12-19 09:26:44.184 [main] VocabularyDao - Inserted entity with ID: 7
+[DEBUG] 2026-12-19 09:27:36.531 [main] FlashcardDao - Inserted entity with ID: 6
+[DEBUG] 2026-12-19 09:27:36.551 [main] FlashcardDao - Inserted entity with ID: 7
+[DEBUG] 2026-12-19 09:27:40.303 [main] VocabularyDao - Inserted entity with ID: 7

@@ -1,5 +1,6 @@
 package fonik.app.persistence;
 
+import fonik.app.entity.User;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -160,6 +161,23 @@ public class GenericDao<T> {
                             .equal(root.get(propertyName), value));
 
             return session.createQuery(query).getResultList();
+        }
+    }
+
+    /**
+     * Gets by email.
+     *
+     * @param email the email
+     * @return the by email
+     */
+    public User getByEmail(String email) {
+
+        try (Session session = sessionFactory.openSession()) {
+
+            return session.createQuery(
+                            "FROM User WHERE email = :email", User.class)
+                    .setParameter("email", email)
+                    .uniqueResult();
         }
     }
 

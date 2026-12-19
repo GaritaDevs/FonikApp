@@ -6,6 +6,7 @@ import fonik.app.entity.User;
 import fonik.app.util.Database;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import fonik.app.persistence.GenericDao;
 
 import java.util.List;
 
@@ -17,17 +18,19 @@ import static org.junit.jupiter.api.Assertions.*;
 class FlashcardDaoTest {
 
     private FlashcardDao flashcardDao;
-    private UserDao userDao;
+    private GenericDao<User> userDao;
 
     /**
      * Sets up.
      */
+
+
     @BeforeEach
     void setUp() {
         Database.getInstance().runSQL("cleanDB.sql");
 
         flashcardDao = new FlashcardDao();
-        userDao = new UserDao();
+        userDao = new GenericDao<>(User.class);
     }
 
     /**

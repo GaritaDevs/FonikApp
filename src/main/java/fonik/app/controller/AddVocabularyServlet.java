@@ -4,7 +4,6 @@ package fonik.app.controller;
 import fonik.app.entity.Vocabulary;
 import fonik.app.entity.User;
 import fonik.app.service.WiktapiService;
-import fonik.app.persistence.UserDao;
 import fonik.app.persistence.VocabularyDao;
 
 import org.apache.logging.log4j.LogManager;
@@ -16,6 +15,7 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
+import fonik.app.persistence.GenericDao;
 
 import java.io.IOException;
 
@@ -25,7 +25,7 @@ import java.io.IOException;
 @WebServlet("/addVocabulary")
 public class AddVocabularyServlet extends HttpServlet {
 
-    private UserDao userDao;
+    private GenericDao<User> userDao;
     private VocabularyDao vocabularyDao;
     private WiktapiService wiktapiService;
 
@@ -38,7 +38,7 @@ public class AddVocabularyServlet extends HttpServlet {
     @Override
     public void init() throws ServletException {
         wiktapiService = new WiktapiService();
-        userDao = new UserDao();
+        userDao = new GenericDao<>(User.class);
         vocabularyDao = new VocabularyDao();
     }
 

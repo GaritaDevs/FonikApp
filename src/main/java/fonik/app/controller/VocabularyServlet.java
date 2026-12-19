@@ -4,7 +4,6 @@ package fonik.app.controller;
 import fonik.app.entity.User;
 import fonik.app.entity.Vocabulary;
 import fonik.app.persistence.VocabularyDao;
-import fonik.app.persistence.UserDao;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -16,6 +15,7 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
+import fonik.app.persistence.GenericDao;
 
 import java.io.IOException;
 import java.util.List;
@@ -27,14 +27,14 @@ import java.util.List;
 public class VocabularyServlet extends HttpServlet {
 
     private VocabularyDao vocabularyDao;
-    private UserDao userDao;
+    private GenericDao<User> userDao;
 
     private final Logger logger = LogManager.getLogger(this.getClass());
 
     @Override
     public void init() throws ServletException {
         vocabularyDao = new VocabularyDao();
-        userDao = new UserDao();
+        userDao = new GenericDao<>(User.class);
     }
 
     @Override

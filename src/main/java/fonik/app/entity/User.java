@@ -24,7 +24,11 @@ public class User {
             cascade = CascadeType.ALL,
             orphanRemoval = true
     )
+
     private List<Vocabulary> vocabulary = new ArrayList<>();
+
+    @OneToMany(mappedBy = "user")
+    private List<Flashcard> flashcards = new ArrayList<>();
 
     /**
      * Instantiates a new User.
@@ -113,5 +117,14 @@ public class User {
      */
     public void setId(int id) {
         this.id = id;
+    }
+
+    /**
+     * Gets flashcards.
+     *
+     * @return the flashcards
+     */
+    public List<Flashcard> getFlashcards() {
+        return flashcards;
     }
 }

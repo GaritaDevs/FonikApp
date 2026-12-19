@@ -4,7 +4,6 @@ package fonik.app.controller;
 import fonik.app.entity.Flashcard;
 import fonik.app.entity.User;
 import fonik.app.persistence.FlashcardDao;
-import fonik.app.persistence.UserDao;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -13,12 +12,13 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.io.IOException;
+import fonik.app.persistence.GenericDao;
 
 @WebServlet("/addFlashcard")
 public class AddFlashcardServlet extends HttpServlet {
 
     private final FlashcardDao flashcardDao = new FlashcardDao();
-    private final UserDao userDao = new UserDao();
+    private final GenericDao<User> userDao = new GenericDao<>(User.class);
 
     /**
      *

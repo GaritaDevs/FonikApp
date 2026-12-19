@@ -11,7 +11,6 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.commons.io.*;
 
-import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -35,7 +34,7 @@ import java.security.spec.RSAPublicKeySpec;
 import java.util.*;
 import java.util.stream.Collectors;
 import fonik.app.entity.User;
-import fonik.app.persistence.UserDao;
+import fonik.app.persistence.GenericDao;
 
 
 @WebServlet(
@@ -100,13 +99,13 @@ public class Auth extends HttpServlet implements PropertiesLoader {
             }
 
             // Check whether the user already exists in MySQL
-            UserDao userDao = new UserDao();
+            GenericDao<User> userDao = new GenericDao<>(User.class);
             User user = userDao.getByEmail(email);
 
             // Create a local user if one does not exist
             if (user == null) {
                 user = new User(email);
-                int userId = userDao.addUser(user);
+                int userId = userDao.insert(user);
 
                 logger.info("New user created in database. ID: {}", userId);
             } else {

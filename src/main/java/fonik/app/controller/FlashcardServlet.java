@@ -3,7 +3,7 @@ package fonik.app.controller;
 
 import fonik.app.entity.User;
 import fonik.app.persistence.FlashcardDao;
-import fonik.app.persistence.UserDao;
+import fonik.app.persistence.GenericDao;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -21,7 +21,12 @@ import java.io.IOException;
 public class FlashcardServlet extends HttpServlet {
 
     private final FlashcardDao flashcardDao = new FlashcardDao();
-    private final UserDao userDao = new UserDao();
+    private GenericDao<User> userDao;
+
+    @Override
+    public void init() throws ServletException {
+        userDao = new GenericDao<>(User.class);
+    }
 
     @Override
     protected void doGet(HttpServletRequest request,
@@ -46,8 +51,7 @@ public class FlashcardServlet extends HttpServlet {
         }
 
         // Retrieve only this user's flashcards
-        request.setAttribute("flashcards",
-                flashcardDao.getByUserId(user.getId()));
+        request.setAttribute("flashcards", user.getFlashcards());
 
         request.getRequestDispatcher("/flashcards.jsp")
                 .forward(request, response);
